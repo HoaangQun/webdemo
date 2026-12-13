@@ -1,0 +1,501 @@
+:root {
+    /* Bảng màu chính */
+    --navy: #0B1F44;
+    --deep-blue: #112D4E;
+    --teal-dark: #0E4C6D;
+    --slate-blue: #334E68;
+    --ice-blue: #6B8CA8;
+
+    /* Bảng màu bổ trợ */
+    --moss-dark: #0B2E2B;
+    --emerald-dark: #146B6B;
+    --indigo-blue: #3B4A7A;
+    --smoke-gray: #4A5568;
+    --mint-muted: #8FB3B8;
+
+    /* Bảng màu trung tính */
+    --bg-dark: #0A0F14;
+    --bg-surface: #1F2937;
+    --text-muted: #475569;
+    --border-silver: #94A3B8;
+    --text-light: #E2E8F0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, var(--bg-dark) 0%, var(--navy) 45%, var(--bg-dark) 100%);
+    background-attachment: fixed;
+    color: var(--text-light);
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+/* 4 Sonic GIFs ở 4 góc màn hình */
+.corner-gif {
+    position: fixed;
+    z-index: 20;
+    pointer-events: none;
+    user-select: none;
+    height: auto;
+    opacity: 0.92;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+}
+
+.corner-gif.left-top {
+    top: 14px;
+    left: 14px;
+    width: 74px;
+}
+
+.corner-gif.right-top {
+    top: 14px;
+    right: 14px;
+    width: 62px;
+}
+
+.corner-gif.left-bottom {
+    bottom: 14px;
+    left: 14px;
+    width: 74px;
+}
+
+.corner-gif.right-bottom {
+    bottom: 14px;
+    right: 14px;
+    width: 64px;
+}
+
+/* Bố cục chính */
+.container {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 64px 24px 80px;
+}
+
+/* Header */
+.hero {
+    text-align: center;
+    padding: 36px 24px 32px;
+    margin-bottom: 28px;
+    background: rgba(17, 45, 78, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 16px;
+}
+
+.hero-badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mint-muted);
+    background: rgba(11, 46, 43, 0.85);
+    border: 1px solid var(--emerald-dark);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+}
+
+.hero h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-light);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+}
+
+.hero-sub {
+    color: var(--ice-blue);
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.quick-nav a {
+    text-decoration: none;
+    color: var(--text-light);
+    background: rgba(14, 76, 109, 0.45);
+    border: 1px solid rgba(107, 140, 168, 0.3);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.quick-nav a:hover {
+    background: var(--teal-dark);
+    border-color: var(--mint-muted);
+}
+
+/* Các khối nội dung */
+.card {
+    background: rgba(17, 45, 78, 0.42);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 14px;
+    padding: 26px 28px;
+    margin-bottom: 22px;
+}
+
+.card h2 {
+    font-size: 1.32rem;
+    color: var(--mint-muted);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    letter-spacing: -0.01em;
+}
+
+.card p {
+    color: var(--text-light);
+    margin-bottom: 12px;
+    font-size: 0.98rem;
+}
+
+.card p:last-child {
+    margin-bottom: 0;
+}
+
+.highlight {
+    color: var(--mint-muted);
+    font-weight: 600;
+}
+
+/* Danh sách môn học / chip gọn */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.chip {
+    background: rgba(51, 78, 104, 0.55);
+    border: 1px solid rgba(107, 140, 168, 0.32);
+    color: var(--text-light);
+    font-size: 0.86rem;
+    padding: 4px 12px;
+    border-radius: 8px;
+}
+
+/* Cuộn từng album cover */
+.scroll-hint {
+    font-size: 0.84rem;
+    color: var(--ice-blue);
+    margin-bottom: 10px;
+}
+
+.album-strip {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 6px 2px 14px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--teal-dark) var(--navy);
+}
+
+.album-strip::-webkit-scrollbar {
+    height: 7px;
+}
+
+.album-strip::-webkit-scrollbar-track {
+    background: rgba(11, 31, 68, 0.8);
+    border-radius: 999px;
+}
+
+.album-strip::-webkit-scrollbar-thumb {
+    background: var(--teal-dark);
+    border-radius: 999px;
+}
+
+.album-card {
+    flex: 0 0 162px;
+    scroll-snap-align: start;
+    background: rgba(10, 15, 20, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 10px;
+    padding: 10px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.album-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--mint-muted);
+}
+
+.album-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+    margin-bottom: 8px;
+    background: var(--bg-surface);
+}
+
+.album-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-light);
+    line-height: 1.3;
+    margin-bottom: 2px;
+}
+
+.album-artist {
+    font-size: 0.78rem;
+    color: var(--border-silver);
+}
+
+/* Lưới ảnh minh họa phim & truyện */
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.media-item {
+    background: rgba(10, 15, 20, 0.5);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.media-item img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    display: block;
+    background: var(--bg-surface);
+}
+
+.media-caption {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    color: var(--border-silver);
+    text-align: center;
+    line-height: 1.35;
+}
+
+/* Mục tiêu tương lai */
+.goal-layout {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.goal-text {
+    flex: 1;
+}
+
+.goal-media {
+    flex: 0 0 220px;
+    background: rgba(226, 232, 240, 0.94);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+}
+
+.goal-media img {
+    width: 100%;
+    height: auto;
+    max-height: 150px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 8px;
+    border-radius: 6px;
+}
+
+.goal-media span {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+/* Mục kết nối */
+.connect-group-title {
+    font-size: 0.9rem;
+    color: var(--ice-blue);
+    margin: 14px 0 10px;
+    font-weight: 600;
+}
+
+.social-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.social-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: rgba(10, 15, 20, 0.42);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 10px;
+}
+
+.platform-logo {
+    width: 40px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--navy);
+    border: 1px solid rgba(107, 140, 168, 0.35);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--text-light);
+}
+
+.platform-logo svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+}
+
+.platform-logo svg.svg-cppro {
+    width: 34px;
+    height: 15px;
+}
+
+.platform-logo svg.svg-vnoi {
+    width: 24px;
+    height: 24px;
+}
+
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--text-light);
+    background: var(--teal-dark);
+    border: 1px solid rgba(143, 179, 184, 0.35);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.social-btn:hover {
+    background: var(--emerald-dark);
+    border-color: var(--mint-muted);
+}
+
+.tag {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+}
+
+.tag-active {
+    background: var(--moss-dark);
+    color: var(--mint-muted);
+    border: 1px solid var(--emerald-dark);
+}
+
+.tag-peak {
+    background: var(--indigo-blue);
+    color: var(--text-light);
+    border: 1px solid var(--ice-blue);
+}
+
+.tag-inactive {
+    background: var(--bg-surface);
+    color: var(--border-silver);
+    border: 1px solid var(--smoke-gray);
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 18px 12px 8px;
+    color: var(--ice-blue);
+    font-size: 0.95rem;
+}
+
+.footer-motto {
+    margin-top: 6px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+    .media-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .goal-layout {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .goal-media {
+        flex: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 58px 14px 68px;
+    }
+
+    .card {
+        padding: 20px 18px;
+    }
+
+    .hero h1 {
+        font-size: 1.75rem;
+    }
+
+    .corner-gif.left-top,
+    .corner-gif.left-bottom {
+        width: 48px;
+        top: 8px;
+        left: 8px;
+    }
+
+    .corner-gif.left-bottom {
+        top: auto;
+        bottom: 8px;
+    }
+
+    .corner-gif.right-top,
+    .corner-gif.right-bottom {
+        width: 42px;
+        top: 8px;
+        right: 8px;
+    }
+
+    .corner-gif.right-bottom {
+        top: auto;
+        bottom: 8px;
+    }
+}
